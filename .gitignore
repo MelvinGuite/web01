@@ -1,0 +1,24 @@
+# Entornos virtuales
+.venv/
+venv/
+ENV/
+env/
+
+# Base de datos local (¡No queremos sobreescribir tus datos de producción!)
+*.sqlite3
+
+# Archivos multimedia cargados por usuarios (Fotos de autores/libros locales)
+media/
+
+# Caché de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Configuraciones de VS Code
+.vscode/
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

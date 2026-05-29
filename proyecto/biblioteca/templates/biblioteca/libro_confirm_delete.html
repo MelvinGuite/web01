@@ -1,0 +1,22 @@
+{% extends 'biblioteca/base.html' %}
+
+{% block title %}Eliminar Libro{% endblock %}
+
+{% block content %}
+    <h1>Confirmar Eliminación de Libro</h1>
+
+    <div class="alert-danger">
+        <p style="margin: 0 0 10px 0; font-weight: bold; font-size: 1.1rem;">
+            ¿Estás seguro de que deseas retirar el libro "{{ object.titulo }}"?
+        </p>
+        <p style="margin: 0; font-size: 14px;">
+            Esta acción quitará el libro del catálogo de forma permanente.
+        </p>
+    </div>
+    
+    <form method="post" style="margin-top: 2rem;">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-danger">Sí, Eliminar de la Biblioteca</button>
+        <a href="{% url 'libro-list' %}" class="btn btn-secondary" style="margin-left: 10px;">Cancelar</a>
+    </form>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'biblioteca/base.html' %}
+
+{% block title %}Listado de Libros{% endblock %}
+
+{% block content %}
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+        <h1>Listado de Libros Disponibles</h1>
+        <a href="{% url 'libro-create' %}" class="btn btn-primary">+ Añadir Nuevo Libro</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Páginas</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for libro in libros %}
+            <tr>
+                <td style="font-weight: 600;">{{ libro.titulo }}</td>
+                <td>{{ libro.autor.nombre }} {{ libro.autor.apellido }}</td>
+                <td>{{ libro.paginas|default:"-" }}</td>
+                <td>
+                    <a href="{% url 'libro-detail' libro.pk %}" class="btn btn-secondary" style="padding: 4px 8px;">Ver</a>
+                    <a href="{% url 'libro-update' libro.pk %}" class="btn btn-primary" style="padding: 4px 8px; background-color: #f39c12;">Editar</a>
+                    <a href="{% url 'libro-delete' libro.pk %}" class="btn btn-danger" style="padding: 4px 8px;">Eliminar</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="text-align: center; color: #666;">No hay libros registrados en la biblioteca.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'biblioteca/base.html' %}
+
+{% block title %}Detalle de Autor{% endblock %}
+
+{% block content %}
+    <h1>Ficha del Autor</h1>
+    <hr style="border: 0; border-top: 1px solid var(--border-color); margin-bottom: 1.5rem;">
+
+    <div style="margin-bottom: 2rem; display: flex; gap: 20px; align-items: center;">
+    
+    <div style="width: 150px; height: 150px; border: 1px solid var(--border-color); border-radius: 50%; overflow: hidden; background-color: #eee; display: flex; justify-content: center; align-items: center;">
+        {% if autor.foto %}
+            <img src="{{ autor.foto.url }}" alt="Foto de {{ autor.nombre }}" style="width: 100%; height: 100%; object-fit: cover;">
+        {% else %}
+            <span style="color: #999; font-size: 13px;">Sin Foto</span>
+        {% endif %}
+    </div>
+
+<div>
+        <p><strong style="color: var(--secondary-color);">Nombre:</strong> {{ autor.nombre }}</p>
+        <p><strong style="color: var(--secondary-color);">Apellido:</strong> {{ autor.apellido }}</p>
+        <p><strong style="color: var(--secondary-color);">Nacionalidad:</strong> {{ autor.nacionalidad|default:"No especificada" }}</p>
+        <p><strong style="color: var(--secondary-color);">Fecha de Nacimiento:</strong> {{ autor.fecha_nacimiento|date:"d/m/Y"|default:"No registrada" }}</p>
+    </div>
+</div>
+{% endblock %}

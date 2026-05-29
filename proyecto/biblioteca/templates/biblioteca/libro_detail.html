@@ -1,0 +1,41 @@
+{% extends 'biblioteca/base.html' %}
+
+{% block title %}Detalle del Libro{% endblock %}
+
+{% block content %}
+    <h1>Detalle del Libro</h1>
+    <hr style="border: 0; border-top: 1px solid var(--border-color); margin-bottom: 1.5rem;">
+
+    <div style="margin-bottom: 2rem; display: flex; gap: 30px; align-items: flex-start;">
+        
+        <div style="width: 160px; height: 240px; border: 1px solid var(--border-color); border-radius: 6px; overflow: hidden; background-color: #eee; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
+            {% if libro.portada %}
+                <img src="{{ libro.portada.url }}" alt="Portada de {{ libro.titulo }}" style="width: 100%; height: 100%; object-fit: cover;">
+            {% else %}
+                <div style="color: #999; font-size: 13px; text-align: center; padding: 10px;">📚<br>Sin Portada</div>
+            {% endif %}
+        </div>
+
+        <div style="flex: 1;">
+            <p><strong style="color: var(--secondary-color);">Título:</strong> {{ libro.titulo }}</p>
+            <p><strong style="color: var(--secondary-color);">Autor Asociado:</strong> 
+                <a href="{% url 'autor-detail' libro.autor.pk %}" style="color: var(--accent-color); text-decoration: none; font-weight: 500;">
+                    {{ libro.autor.nombre }} {{ libro.autor.apellido }}
+                </a>
+            </p>
+            <p><strong style="color: var(--secondary-color);">ISBN:</strong> {{ libro.isbn }}</p>
+            <p><strong style="color: var(--secondary-color);">Fecha de Publicación:</strong> {{ libro.fecha_publicacion|date:"d/m/Y"|default:"No registrada" }}</p>
+            <p><strong style="color: var(--secondary-color);">Número de Páginas:</strong> {{ libro.paginas|default:"No especificado" }}</p>
+            <p><strong style="color: var(--secondary-color);">Resumen / Sinopsis:</strong></p>
+            <div style="background-color: #f8f9fa; padding: 15px; border-left: 4px solid var(--accent-color); border-radius: 4px; font-style: italic;">
+                {{ libro.resumen|default:"Sin resumen disponible."|linebreaks }}
+            </div>
+        </div>
+    </div>
+
+    <div>
+        <a href="{% url 'libro-list' %}" class="btn btn-secondary">← Volver al Listado</a>
+        <a href="{% url 'libro-update' libro.pk %}" class="btn btn-primary" style="background-color: #f39c12; margin-left: 10px;">Editar Detalles</a>
+        <a href="{% url 'libro-delete' libro.pk %}" class="btn btn-danger" style="margin-left: 10px;">Eliminar Libro</a>
+    </div>
+{% endblock %}
